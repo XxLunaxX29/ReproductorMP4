@@ -18,13 +18,12 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             pnlVideo = new Panel();
             pnlControls = new Panel();
+            PicPlayPause = new PictureBox();
             trkProgreso = new TrackBar();
             lblNombreArchivo = new Label();
             lblTiempoActual = new Label();
             lblTiempoTotal = new Label();
             picAbrir = new PictureBox();
-            picPlay = new PictureBox();
-            picPause = new PictureBox();
             picStop = new PictureBox();
             picAtras = new PictureBox();
             picAdelante = new PictureBox();
@@ -32,10 +31,9 @@
             picMute = new PictureBox();
             trkVolumen = new TrackBar();
             pnlControls.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)PicPlayPause).BeginInit();
             ((System.ComponentModel.ISupportInitialize)trkProgreso).BeginInit();
             ((System.ComponentModel.ISupportInitialize)picAbrir).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)picPlay).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)picPause).BeginInit();
             ((System.ComponentModel.ISupportInitialize)picStop).BeginInit();
             ((System.ComponentModel.ISupportInitialize)picAtras).BeginInit();
             ((System.ComponentModel.ISupportInitialize)picAdelante).BeginInit();
@@ -57,13 +55,12 @@
             // pnlControls
             // 
             pnlControls.BackColor = Color.FromArgb(30, 0, 50);
+            pnlControls.Controls.Add(PicPlayPause);
             pnlControls.Controls.Add(trkProgreso);
             pnlControls.Controls.Add(lblNombreArchivo);
             pnlControls.Controls.Add(lblTiempoActual);
             pnlControls.Controls.Add(lblTiempoTotal);
             pnlControls.Controls.Add(picAbrir);
-            pnlControls.Controls.Add(picPlay);
-            pnlControls.Controls.Add(picPause);
             pnlControls.Controls.Add(picStop);
             pnlControls.Controls.Add(picAtras);
             pnlControls.Controls.Add(picAdelante);
@@ -76,6 +73,20 @@
             pnlControls.Name = "pnlControls";
             pnlControls.Size = new Size(1463, 160);
             pnlControls.TabIndex = 1;
+            // 
+            // PicPlayPause
+            // 
+            PicPlayPause.BackColor = Color.Black;
+            PicPlayPause.Cursor = Cursors.Hand;
+            PicPlayPause.Image = (Image)resources.GetObject("PicPlayPause.Image");
+            PicPlayPause.Location = new Point(74, 116);
+            PicPlayPause.Margin = new Padding(3, 4, 3, 4);
+            PicPlayPause.Name = "PicPlayPause";
+            PicPlayPause.Size = new Size(57, 37);
+            PicPlayPause.SizeMode = PictureBoxSizeMode.Zoom;
+            PicPlayPause.TabIndex = 13;
+            PicPlayPause.TabStop = false;
+            PicPlayPause.Click += PicPlayPause_Click;
             // 
             // trkProgreso
             // 
@@ -132,40 +143,12 @@
             picAbrir.TabStop = false;
             picAbrir.Click += PicAbrir_Click;
             // 
-            // picPlay
-            // 
-            picPlay.BackColor = Color.Black;
-            picPlay.Cursor = Cursors.Hand;
-            picPlay.Image = (Image)resources.GetObject("picPlay.Image");
-            picPlay.Location = new Point(74, 116);
-            picPlay.Margin = new Padding(3, 4, 3, 4);
-            picPlay.Name = "picPlay";
-            picPlay.Size = new Size(57, 37);
-            picPlay.SizeMode = PictureBoxSizeMode.Zoom;
-            picPlay.TabIndex = 5;
-            picPlay.TabStop = false;
-            picPlay.Click += PicPlay_Click;
-            // 
-            // picPause
-            // 
-            picPause.BackColor = Color.Black;
-            picPause.Cursor = Cursors.Hand;
-            picPause.Image = (Image)resources.GetObject("picPause.Image");
-            picPause.Location = new Point(137, 116);
-            picPause.Margin = new Padding(3, 4, 3, 4);
-            picPause.Name = "picPause";
-            picPause.Size = new Size(57, 37);
-            picPause.SizeMode = PictureBoxSizeMode.Zoom;
-            picPause.TabIndex = 6;
-            picPause.TabStop = false;
-            picPause.Click += PicPause_Click;
-            // 
             // picStop
             // 
             picStop.BackColor = Color.Black;
             picStop.Cursor = Cursors.Hand;
             picStop.Image = (Image)resources.GetObject("picStop.Image");
-            picStop.Location = new Point(200, 116);
+            picStop.Location = new Point(134, 116);
             picStop.Margin = new Padding(3, 4, 3, 4);
             picStop.Name = "picStop";
             picStop.Size = new Size(57, 37);
@@ -179,7 +162,7 @@
             picAtras.BackColor = Color.Black;
             picAtras.Cursor = Cursors.Hand;
             picAtras.Image = (Image)resources.GetObject("picAtras.Image");
-            picAtras.Location = new Point(263, 116);
+            picAtras.Location = new Point(197, 116);
             picAtras.Margin = new Padding(3, 4, 3, 4);
             picAtras.Name = "picAtras";
             picAtras.Size = new Size(57, 37);
@@ -193,7 +176,7 @@
             picAdelante.BackColor = Color.Black;
             picAdelante.Cursor = Cursors.Hand;
             picAdelante.Image = (Image)resources.GetObject("picAdelante.Image");
-            picAdelante.Location = new Point(326, 116);
+            picAdelante.Location = new Point(260, 116);
             picAdelante.Margin = new Padding(3, 4, 3, 4);
             picAdelante.Name = "picAdelante";
             picAdelante.Size = new Size(57, 37);
@@ -207,7 +190,7 @@
             picRepeat.BackColor = Color.Black;
             picRepeat.Cursor = Cursors.Hand;
             picRepeat.Image = (Image)resources.GetObject("picRepeat.Image");
-            picRepeat.Location = new Point(389, 116);
+            picRepeat.Location = new Point(323, 116);
             picRepeat.Margin = new Padding(3, 4, 3, 4);
             picRepeat.Name = "picRepeat";
             picRepeat.Size = new Size(57, 37);
@@ -221,7 +204,7 @@
             picMute.BackColor = Color.Black;
             picMute.Cursor = Cursors.Hand;
             picMute.Image = (Image)resources.GetObject("picMute.Image");
-            picMute.Location = new Point(451, 116);
+            picMute.Location = new Point(385, 116);
             picMute.Margin = new Padding(3, 4, 3, 4);
             picMute.Name = "picMute";
             picMute.Size = new Size(57, 37);
@@ -232,7 +215,7 @@
             // 
             // trkVolumen
             // 
-            trkVolumen.Location = new Point(514, 116);
+            trkVolumen.Location = new Point(448, 116);
             trkVolumen.Margin = new Padding(3, 4, 3, 4);
             trkVolumen.Maximum = 100;
             trkVolumen.Name = "trkVolumen";
@@ -256,10 +239,9 @@
             Text = "Reproductor de Video VLC";
             pnlControls.ResumeLayout(false);
             pnlControls.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)PicPlayPause).EndInit();
             ((System.ComponentModel.ISupportInitialize)trkProgreso).EndInit();
             ((System.ComponentModel.ISupportInitialize)picAbrir).EndInit();
-            ((System.ComponentModel.ISupportInitialize)picPlay).EndInit();
-            ((System.ComponentModel.ISupportInitialize)picPause).EndInit();
             ((System.ComponentModel.ISupportInitialize)picStop).EndInit();
             ((System.ComponentModel.ISupportInitialize)picAtras).EndInit();
             ((System.ComponentModel.ISupportInitialize)picAdelante).EndInit();
@@ -273,8 +255,6 @@
         private Panel pnlVideo;
         private Panel pnlControls;
         private PictureBox picAbrir;
-        private PictureBox picPlay;
-        private PictureBox picPause;
         private PictureBox picStop;
         private PictureBox picAdelante;
         private PictureBox picAtras;
@@ -285,5 +265,6 @@
         private Label lblTiempoActual;
         private Label lblTiempoTotal;
         private Label lblNombreArchivo;
+        private PictureBox PicPlayPause;
     }
 }

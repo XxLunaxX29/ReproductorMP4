@@ -59,5 +59,15 @@ namespace ReproductorMP4.Properties {
                 resourceCulture = value;
             }
         }
+        
+        /// <summary>
+        ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap play_button_15336208 {
+            get {
+                object obj = ResourceManager.GetObject("play-button_15336208", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
     }
 }

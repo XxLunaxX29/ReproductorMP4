@@ -161,23 +161,26 @@ namespace ReproductorMP4
                 _isSeeking = false;
             }
         }
-
-        private void PicPlay_Click(object sender, EventArgs e)
-        {
-            if (!_isInitialized || _mediaPlayer == null || _isLoadingVideo) return;
-            _mediaPlayer.Play();
-        }
-
-        private void PicPause_Click(object sender, EventArgs e)
+        private void PicPlayPause_Click(object sender, EventArgs e)
         {
             if (!_isInitialized || _mediaPlayer == null || _isLoadingVideo) return;
 
             if (_mediaPlayer.IsPlaying)
             {
                 _mediaPlayer.Pause();
+
+                string play = "C:/Users/josel/Downloads/play-button_15336208.png";
+                PicPlayPause.Image = Image.FromFile(play);
+            }
+            else
+            {
+                _mediaPlayer.Play();
+
+                string pause = "C:/Users/josel/Downloads/pause_12648871.png";
+                PicPlayPause.Image = Image.FromFile(pause);
             }
         }
-
+       
         private void PicStop_Click(object sender, EventArgs e)
         {
             if (!_isInitialized || _mediaPlayer == null || _isLoadingVideo) return;
@@ -209,21 +212,6 @@ namespace ReproductorMP4
             ActualizarVisualsRepeat();
         }
 
-        private void ActualizarVisualsRepeat()
-        {
-            switch (_repeatMode)
-            {
-                case 0:
-                    picRepeat.BackColor = Color.Black;
-                    break;
-                case 1:
-                    picRepeat.BackColor = Color.FromArgb(255, 100, 200);
-                    break;
-                case 2:
-                    picRepeat.BackColor = Color.FromArgb(100, 200, 255);
-                    break;
-            }
-        }
 
         private void PicMute_Click(object sender, EventArgs e)
         {
@@ -231,7 +219,7 @@ namespace ReproductorMP4
 
             // Cambiar estado de mute
             _mediaPlayer.Mute = !_mediaPlayer.Mute;
-            
+
             // Actualizar color del botón
             if (_mediaPlayer.Mute)
             {
@@ -314,7 +302,21 @@ namespace ReproductorMP4
                 ActualizarBarraProgreso();
             }
         }
-
+        private void ActualizarVisualsRepeat()
+        {
+            switch (_repeatMode)
+            {
+                case 0:
+                    picRepeat.BackColor = Color.Black;
+                    break;
+                case 1:
+                    picRepeat.BackColor = Color.FromArgb(255, 100, 200);
+                    break;
+                case 2:
+                    picRepeat.BackColor = Color.FromArgb(100, 200, 255);
+                    break;
+            }
+        }
         private void ActualizarBarraProgreso()
         {
             try
